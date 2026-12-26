@@ -68,34 +68,36 @@ def fit_pattern_parameters(series: dict[str, AssetSeries], *, train_end: str) ->
             for probability in (max(shock_probability / 2, 0.001), max(shock_probability, 0.001), min(shock_probability * 2, 0.05)):
                 for jump_scale in (max(scale * 3, 0.03), max(scale * 5, 0.05), max(shock_scale, scale * 7)):
                     for negative_bias in (0.50, 0.60, 0.70, 0.80):
-                        for leverage_strength in (0.10, 0.20, 0.30):
-                            params = PatternParameters(
-                        drift=mean_return,
-                        base_sigma=max(scale, 1e-5),
-                        volatility_phi=phi,
-                        volatility_noise=vol_noise,
-                        volatility_model=volatility_model,
-                        vol_garch_alpha=garch_alpha,
-                        vol_garch_beta=garch_beta,
-                        shock_probability=probability,
-                        shock_scale=jump_scale,
-                        shock_negative_bias=negative_bias,
-                        leverage_strength=leverage_strength,
-                    )
-                        trial_facts = []
-                        for seed in (7, 11):
-                            trial = PatternBank(params).generate(["DRIFT", "VOLATILITY_CLUSTER", "SHOCK", "LEVERAGE"], seed=seed, length=length)
-                            trial_facts.append(stylized_facts(trial.returns))
-                        candidate = _mean_facts(trial_facts)
-                        objective = (
-                        abs(candidate["std"] - facts["std"]) / max(facts["std"], 1e-8)
-                        + abs(candidate["acf_abs_return_lag1"] - facts["acf_abs_return_lag1"])
-                        + abs(candidate["acf_sq_return_lag1"] - facts["acf_sq_return_lag1"])
-                        + min(abs(candidate["excess_kurtosis"] - facts["excess_kurtosis"]) / 10.0, 10.0)
-                        + abs(candidate["skew"] - facts["skew"]) / 3.0
-                        )
-                        if best is None or objective < best[0]:
-                            best = (objective, params, candidate)
+                        for shock_df in (4.0, 6.0, 8.0, 12.0):
+                            for leverage_strength in (0.10, 0.20, 0.30):
+                                params = PatternParameters(
+                                    drift=mean_return,
+                                    base_sigma=max(scale, 1e-5),
+                                    volatility_phi=phi,
+                                    volatility_noise=vol_noise,
+                                    volatility_model=volatility_model,
+                                    vol_garch_alpha=garch_alpha,
+                                    vol_garch_beta=garch_beta,
+                                    shock_probability=probability,
+                                    shock_scale=jump_scale,
+                                    shock_negative_bias=negative_bias,
+                                    shock_df=shock_df,
+                                    leverage_strength=leverage_strength,
+                                )
+                                trial_facts = []
+                                for seed in (7, 11):
+                                    trial = PatternBank(params).generate(["DRIFT", "VOLATILITY_CLUSTER", "SHOCK", "LEVERAGE"], seed=seed, length=length)
+                                    trial_facts.append(stylized_facts(trial.returns))
+                                candidate = _mean_facts(trial_facts)
+                                objective = (
+                                    abs(candidate["std"] - facts["std"]) / max(facts["std"], 1e-8)
+                                    + abs(candidate["acf_abs_return_lag1"] - facts["acf_abs_return_lag1"])
+                                    + abs(candidate["acf_sq_return_lag1"] - facts["acf_sq_return_lag1"])
+                                    + min(abs(candidate["excess_kurtosis"] - facts["excess_kurtosis"]) / 10.0, 10.0)
+                                    + abs(candidate["skew"] - facts["skew"]) / 3.0
+                                )
+                                if best is None or objective < best[0]:
+                                    best = (objective, params, candidate)
     assert best is not None
     _, params, _ = best
     bank = PatternBank(params)

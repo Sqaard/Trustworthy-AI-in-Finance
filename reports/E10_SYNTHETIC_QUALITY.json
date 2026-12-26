@@ -1,0 +1,40 @@
+{
+  "real_facts": {
+    "mean": 0.00035480097242864873,
+    "std": 0.01464031822415667,
+    "skew": -0.2368201605248842,
+    "excess_kurtosis": 8.060350285827438,
+    "acf_return_lag1": -0.05180091148620282,
+    "acf_abs_return_lag1": 0.23045558220059487,
+    "acf_sq_return_lag1": 0.26300323838926554,
+    "negative_semivariance": 0.00010886872606274453,
+    "positive_semivariance": 0.00011211510597968642
+  },
+  "synthetic_mean_facts": {
+    "mean": 0.0004411382487786642,
+    "std": 0.01841358612843021,
+    "skew": -0.47977503612528094,
+    "excess_kurtosis": 17.69929225258757,
+    "acf_return_lag1": -0.004037131035336591,
+    "acf_abs_return_lag1": 0.24398678926502776,
+    "acf_sq_return_lag1": 0.18792196276593365,
+    "negative_semivariance": 0.0001726472767460995,
+    "positive_semivariance": 0.00017283216875692547
+  },
+  "absolute_fact_errors": {
+    "mean": 8.633727635001549e-05,
+    "std": 0.00377326790427354,
+    "skew": 0.24295487560039675,
+    "excess_kurtosis": 9.63894196676013,
+    "acf_return_lag1": 0.047763780450866225,
+    "acf_abs_return_lag1": 0.013531207064432893,
+    "acf_sq_return_lag1": 0.07508127562333189,
+    "negative_semivariance": 6.377855068335498e-05,
+    "positive_semivariance": 6.071706277723905e-05
+  },
+  "shock_event_mean": 0.40625,
+  "volatility_event_mean": 4.09375,
+  "diversity_mean_abs_correlation": 0.023419557510324845,
+  "n_paths": 32,
+  "status": "exploratory"
+}
