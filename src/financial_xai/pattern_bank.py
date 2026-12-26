@@ -38,6 +38,13 @@ class PatternParameters:
     volatility_model: str = "log_ar"
     vol_garch_alpha: float = 0.08
     vol_garch_beta: float = 0.90
+    vol_harch_alpha_short: float = 0.04
+    vol_harch_alpha_medium: float = 0.04
+    vol_harch_alpha_long: float = 0.04
+    vol_harch_beta: float = 0.84
+    vol_long_memory_decay: float = 0.60
+    vol_long_memory_strength: float = 1.00
+    vol_long_memory_window: int = 22
     shock_probability: float = 0.012
     shock_scale: float = 0.06
     shock_df: float = 4.0
@@ -58,10 +65,16 @@ class PatternParameters:
             raise ValueError("shock_negative_bias must be in [0, 1]")
         if not 0 <= self.mean_reversion_rho < 1 or not 0 <= self.volatility_phi < 1 or not 0 <= self.regime_persistence < 1:
             raise ValueError("persistence parameters must be in [0, 1)")
-        if self.volatility_model not in {"log_ar", "garch"}:
-            raise ValueError("volatility_model must be log_ar or garch")
+        if self.volatility_model not in {"log_ar", "garch", "harch", "long_memory"}:
+            raise ValueError("volatility_model must be log_ar, garch, harch, or long_memory")
         if self.vol_garch_alpha < 0 or self.vol_garch_beta < 0 or self.vol_garch_alpha + self.vol_garch_beta >= 1:
             raise ValueError("GARCH coefficients must be non-negative and sum to less than one")
+        if min(self.vol_harch_alpha_short, self.vol_harch_alpha_medium, self.vol_harch_alpha_long, self.vol_harch_beta) < 0:
+            raise ValueError("HARCH coefficients must be non-negative")
+        if self.vol_harch_alpha_short + self.vol_harch_alpha_medium + self.vol_harch_alpha_long + self.vol_harch_beta >= 1:
+            raise ValueError("HARCH coefficients must sum to less than one")
+        if self.vol_long_memory_decay <= 0 or self.vol_long_memory_strength < 0 or self.vol_long_memory_window < 2:
+            raise ValueError("long-memory volatility parameters are invalid")
 
 
 @dataclass(frozen=True)
@@ -176,14 +189,38 @@ class PatternBank:
             components["MEAN_REVERSION"] = np.zeros(length)
         states["MEAN_REVERSION_STATE"] = mr_state
 
-        if p.volatility_model == "garch":
+        if p.volatility_model == "long_memory":
+            sigma_without_leverage = np.full(length, p.base_sigma)
+            if "VOLATILITY_CLUSTER" in names:
+                for i in range(1, length):
+                    start = max(0, i - p.vol_long_memory_window)
+                    history = np.asarray([sigma_without_leverage[j] * stream.gaussian[j] for j in range(start, i)], dtype=float)
+                    if history.size:
+                        lags = np.arange(1, history.size + 1, dtype=float)
+                        weights = lags ** (-p.vol_long_memory_decay)
+                        weighted_abs = float(np.dot(np.abs(history[::-1]), weights) / np.sum(weights))
+                        log_multiplier = p.vol_long_memory_strength * (weighted_abs / max(p.base_sigma, 1e-12) - np.sqrt(2.0 / np.pi))
+                        sigma_without_leverage[i] = p.base_sigma * np.exp(np.clip(log_multiplier, -4.0, 4.0))
+        elif p.volatility_model in {"garch", "harch"}:
             variance = np.full(length, p.base_sigma**2)
             if "VOLATILITY_CLUSTER" in names:
                 unconditional = p.base_sigma**2
-                omega = unconditional * (1.0 - p.vol_garch_alpha - p.vol_garch_beta)
+                if p.volatility_model == "garch":
+                    omega = unconditional * (1.0 - p.vol_garch_alpha - p.vol_garch_beta)
+                else:
+                    omega = unconditional * (1.0 - p.vol_harch_alpha_short - p.vol_harch_alpha_medium - p.vol_harch_alpha_long - p.vol_harch_beta)
                 for i in range(1, length):
                     previous_innovation = np.sqrt(max(variance[i - 1], 1e-16)) * stream.gaussian[i - 1]
-                    variance[i] = omega + p.vol_garch_alpha * previous_innovation**2 + p.vol_garch_beta * variance[i - 1]
+                    if p.volatility_model == "garch":
+                        variance[i] = omega + p.vol_garch_alpha * previous_innovation**2 + p.vol_garch_beta * variance[i - 1]
+                    else:
+                        short = previous_innovation**2
+                        medium_start = max(0, i - 5)
+                        long_start = max(0, i - 22)
+                        recent = np.asarray([np.sqrt(max(variance[j], 1e-16)) * stream.gaussian[j] for j in range(long_start, i)], dtype=float)
+                        medium = float(np.mean(recent[-5:] ** 2)) if recent.size else short
+                        long = float(np.mean(recent ** 2)) if recent.size else short
+                        variance[i] = omega + p.vol_harch_alpha_short * short + p.vol_harch_alpha_medium * medium + p.vol_harch_alpha_long * long + p.vol_harch_beta * variance[i - 1]
             sigma_without_leverage = np.sqrt(np.maximum(variance, 1e-16))
         else:
             log_sigma = np.full(length, np.log(p.base_sigma))

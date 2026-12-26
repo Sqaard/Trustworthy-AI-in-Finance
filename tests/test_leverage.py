@@ -18,3 +18,28 @@ def test_garch_volatility_model_is_reproducible():
     left = bank.generate(["DRIFT", "VOLATILITY_CLUSTER"], seed=7, length=128)
     right = bank.generate(["DRIFT", "VOLATILITY_CLUSTER"], seed=7, length=128)
     np.testing.assert_array_equal(left.returns, right.returns)
+
+
+def test_harch_volatility_model_is_reproducible():
+    from financial_xai.pattern_bank import PatternParameters
+
+    params = PatternParameters(
+        volatility_model="harch",
+        vol_harch_alpha_short=0.04,
+        vol_harch_alpha_medium=0.04,
+        vol_harch_alpha_long=0.04,
+        vol_harch_beta=0.84,
+    )
+    bank = PatternBank(params)
+    left = bank.generate(["DRIFT", "VOLATILITY_CLUSTER"], seed=7, length=128)
+    right = bank.generate(["DRIFT", "VOLATILITY_CLUSTER"], seed=7, length=128)
+    np.testing.assert_array_equal(left.returns, right.returns)
+
+
+def test_long_memory_volatility_model_is_reproducible():
+    from financial_xai.pattern_bank import PatternParameters
+
+    bank = PatternBank(PatternParameters(volatility_model="long_memory", vol_long_memory_window=22))
+    left = bank.generate(["DRIFT", "VOLATILITY_CLUSTER"], seed=7, length=128)
+    right = bank.generate(["DRIFT", "VOLATILITY_CLUSTER"], seed=7, length=128)
+    np.testing.assert_array_equal(left.returns, right.returns)
