@@ -31,7 +31,7 @@ The benchmark keeps four objects separate:
 | 10 | Error decomposition and sensitivity | Planned |
 | 11 | Statistical analysis and robustness | Planned |
 | 12 | Reproducible reports and figures | Planned |
-| 13 | Release package and paper artifacts | Planned |
+| 13 | Release package and paper artifacts | **Complete** |
 
 ## Quick start
 
@@ -64,4 +64,4 @@ No private price data are committed. Existing local experiments are referenced b
 
 ## License
 
-The license will be selected before the public release part. Until then, third-party papers and datasets remain under their original terms.
+The repository code is released under the MIT License. Third-party papers and datasets remain under their original terms.

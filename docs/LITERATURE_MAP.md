@@ -2,6 +2,8 @@
 
 This is a targeted evidence map for the first commit. It is a starting point for a PRISMA-style review, not a claim that all databases or all full texts have been screened. The supplied working materials report 1,263 records before deduplication, 961 after deduplication, and 111 included sources. Those counts are preserved as provenance and require an independent rerun before publication.
 
+The complete 111-entry annotated catalog is available as a local [searchable HTML catalog](Literature_111.html), with machine-readable [BibTeX records](references.bib). The catalog preserves the source ID, topic, access status, link, contribution, and limitation for each entry.
+
 ## Mathematical representations and financial structure
 
 | Work | Link | Role in this project | Boundary |
@@ -28,7 +30,7 @@ This is a targeted evidence map for the first commit. It is a starting point for
 |---|---|---|
 | Chronos (2024), KernelSynth | [arXiv](https://arxiv.org/abs/2403.07815) | Composes kernels to generate general time series | Kernels are not financially validated primitives |
 | CauKer (2025) | [arXiv](https://arxiv.org/abs/2508.02879) | Kernel/DAG compositions for synthetic pretraining | Root mechanisms are generic unless constrained |
-| ForecastPFN | [NeurIPS](https://proceedings.neurips.cc/paper_files/paper/2023/hash/9c2f2c9b6c0eeb3a3e5b8b0b3e3c4f0a-Abstract-Conference.html) | Synthetic pretraining from simple components | General TS components do not establish financial meaning |
+| ForecastPFN | [NeurIPS](https://proceedings.neurips.cc/paper_files/paper/2023/hash/0731f0e65559059eb9cd9d6f44ce2dd8-Abstract-Conference.html) | Synthetic pretraining from a declared prior | General TS components do not establish financial meaning |
 | FinStressTS | [arXiv](https://arxiv.org/abs/2606.03184) | Parametric stress benchmark | Forecasting utility is distinct from explanation truth |
 | Hagmann et al. | [arXiv](https://arxiv.org/abs/2508.20656) | Symbolic elemental-state reconstruction | Domain and state-transfer assumptions differ |
 

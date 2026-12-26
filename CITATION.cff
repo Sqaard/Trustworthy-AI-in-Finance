@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "Trustworthy AI in Finance: Financial XAI-Units"
+message: "If you use this repository, please cite the repository and the papers listed in docs/LITERATURE_MAP.md."
+type: software
+authors:
+  - family-names: "Sqaard"
+    given-names: "Research Team"
+repository-code: "https://github.com/Sqaard/Trustworthy-AI-in-Finance"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-26

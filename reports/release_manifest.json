@@ -1,0 +1,16 @@
+{
+  "release": "0.1.0-part13",
+  "source_commit_before_manifest": "2a6baf610006b1662ea2b2ec8051c50f5dc3fe0d",
+  "tests": "51 passed in 0.50s",
+  "files": {
+    "README.md": "6571eaf23b73f5322946fef8e92ba60d488869de5d5ab0cfa39bda8ebd39d0d9",
+    "pyproject.toml": "3557e2fde84660f60121cdb38d62b370a2c01b69d6f4d3e1689890e29e141d03",
+    "docs/RESEARCH_PROTOCOL.md": "d29482c2dce8b578dd6a194900e70c958b43117a0f0bdf7f756baea145c8d9df",
+    "docs/LITERATURE_MAP.md": "aa1c4c31b3f6a8f71497afe27f32b0ab5811c1cc08f997a638913a59d93ade39",
+    "reports/calibration_44etf.json": "f6777c90eef57ab962e3bfddfcb0427715e72b955b48ffd967a9ea96a9df5457",
+    "reports/known_world_validation.json": "d28d98945ff360073ce214f3b1acebfec1df93d23dda8a71e6879990aea04e22",
+    "reports/xai_units_summary.json": "785fe940b768fea877ade6608e11b342649a4ed4e089bf143580a14c58f71f54",
+    "reports/error_decomposition.json": "aa65ad2e5bbbb17e4d532aced0a1c4d6d74af72590302ca9e9d033d1c8cea01b",
+    "reports/part12_report.md": "80c16305f410de1fbd2be8c72a15b5881c478cdeb8b6ae7c31cf3ab717c8d35d"
+  }
+}
