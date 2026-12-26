@@ -1,0 +1,41 @@
+{
+  "norms": {
+    "attribution_l2": 0.24494897427831785,
+    "representation_l2": 0.37416573867739406,
+    "total_l2": 0.5830951894845301,
+    "attribution_mae": 0.1333333333333334,
+    "representation_mae": 0.19999999999999996,
+    "total_mae": 0.3333333333333333,
+    "identity_residual": 0.0
+  },
+  "estimate": [
+    0.8,
+    -0.1,
+    0.5
+  ],
+  "reference_recovered_representation": [
+    0.7,
+    0.0,
+    0.3
+  ],
+  "reference_original_representation": [
+    0.4,
+    0.2,
+    0.2
+  ],
+  "attribution_error": [
+    0.10000000000000009,
+    -0.1,
+    0.2
+  ],
+  "representation_error": [
+    0.29999999999999993,
+    -0.2,
+    0.09999999999999998
+  ],
+  "total_error": [
+    0.4,
+    -0.30000000000000004,
+    0.3
+  ]
+}
