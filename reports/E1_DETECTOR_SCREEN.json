@@ -1,0 +1,99 @@
+{
+  "window_start": "2016-02-02",
+  "window_end": "2023-12-29",
+  "train_end": "2020-12-31",
+  "assets": [
+    "159901",
+    "159915",
+    "159928",
+    "159938",
+    "159949",
+    "510180",
+    "510500",
+    "510510",
+    "510880",
+    "512000",
+    "512010",
+    "512100",
+    "512400",
+    "512500",
+    "512660",
+    "512800",
+    "512880",
+    "512900",
+    "DIA",
+    "IJH",
+    "IJR",
+    "IWD",
+    "IWF",
+    "IWM",
+    "QQQ",
+    "RSP",
+    "VTI",
+    "XLB",
+    "XLE",
+    "XLF",
+    "XLI",
+    "XLK",
+    "XLP",
+    "XLU",
+    "XLV",
+    "XLY"
+  ],
+  "thresholds": {
+    "SHOCK_ROBUST": 7.303253213936176,
+    "SHOCK_MEDIAN": 10.542527034410613,
+    "VOL_LEVEL": 1.3236508428245766,
+    "VOL_ABS_ACF": 0.1881542698056992,
+    "TREND_SHORT": 1.1904619386728266,
+    "TREND_LONG": 1.2244835286440068,
+    "DRAWDOWN_DEPTH": 0.09795046052141987
+  },
+  "agreement": {
+    "SHOCK": 0.8871172808672809,
+    "TREND": 0.23923552244895,
+    "VOLATILITY_CLUSTER": 0.2042560944378035
+  },
+  "counts_by_split": {
+    "development": {
+      "SHOCK": 181,
+      "VOLATILITY_CLUSTER": 2798,
+      "TREND_UP": 2951,
+      "TREND_DOWN": 650,
+      "DRAWDOWN_DEPTH": 6640
+    },
+    "post_development": {
+      "SHOCK": 3,
+      "VOLATILITY_CLUSTER": 397,
+      "TREND_UP": 1157,
+      "TREND_DOWN": 593,
+      "DRAWDOWN_DEPTH": 6483
+    }
+  },
+  "events_by_split": {
+    "development": {
+      "SHOCK": 120,
+      "VOLATILITY_CLUSTER": 147,
+      "TREND_UP": 187,
+      "TREND_DOWN": 49,
+      "DRAWDOWN_DEPTH": 249
+    },
+    "post_development": {
+      "SHOCK": 3,
+      "VOLATILITY_CLUSTER": 40,
+      "TREND_UP": 72,
+      "TREND_DOWN": 42,
+      "DRAWDOWN_DEPTH": 246
+    }
+  },
+  "rejected_short_assets": [
+    "512170",
+    "512690",
+    "512760",
+    "515050",
+    "SMH",
+    "VDC",
+    "VHT",
+    "VOX"
+  ]
+}

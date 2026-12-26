@@ -22,6 +22,7 @@ MECHANISMS = (
     "SHOCK",
     "SEASONALITY",
     "REGIME_SWITCH",
+    "LEVERAGE",
 )
 
 
@@ -34,22 +35,33 @@ class PatternParameters:
     base_sigma: float = 0.01
     volatility_phi: float = 0.97
     volatility_noise: float = 0.12
+    volatility_model: str = "log_ar"
+    vol_garch_alpha: float = 0.08
+    vol_garch_beta: float = 0.90
     shock_probability: float = 0.012
     shock_scale: float = 0.06
     shock_df: float = 4.0
+    shock_negative_bias: float = 0.50
     seasonality_amplitude: float = 0.0025
     seasonality_period: float = 21.0
     seasonality_phase: float = 0.0
     regime_persistence: float = 0.985
     regime_amplitude: float = 0.0015
+    leverage_strength: float = 0.20
 
     def validate(self) -> None:
         if self.base_sigma <= 0 or self.shock_df <= 2 or self.seasonality_period <= 1:
             raise ValueError("scale, degrees of freedom, and period are invalid")
         if not 0 <= self.shock_probability <= 1:
             raise ValueError("shock_probability must be in [0, 1]")
+        if not 0 <= self.shock_negative_bias <= 1:
+            raise ValueError("shock_negative_bias must be in [0, 1]")
         if not 0 <= self.mean_reversion_rho < 1 or not 0 <= self.volatility_phi < 1 or not 0 <= self.regime_persistence < 1:
             raise ValueError("persistence parameters must be in [0, 1)")
+        if self.volatility_model not in {"log_ar", "garch"}:
+            raise ValueError("volatility_model must be log_ar or garch")
+        if self.vol_garch_alpha < 0 or self.vol_garch_beta < 0 or self.vol_garch_alpha + self.vol_garch_beta >= 1:
+            raise ValueError("GARCH coefficients must be non-negative and sum to less than one")
 
 
 @dataclass(frozen=True)
@@ -61,6 +73,7 @@ class BackgroundStreams:
     volatility_noise: np.ndarray
     shock_uniform: np.ndarray
     shock_t: np.ndarray
+    shock_sign_uniform: np.ndarray
     regime_uniform: np.ndarray
 
     @classmethod
@@ -74,6 +87,7 @@ class BackgroundStreams:
             volatility_noise=rng.standard_normal(length),
             shock_uniform=rng.random(length),
             shock_t=rng.standard_t(shock_df, size=length),
+            shock_sign_uniform=rng.random(length),
             regime_uniform=rng.random(length),
         )
 
@@ -162,18 +176,39 @@ class PatternBank:
             components["MEAN_REVERSION"] = np.zeros(length)
         states["MEAN_REVERSION_STATE"] = mr_state
 
-        log_sigma = np.full(length, np.log(p.base_sigma))
-        if "VOLATILITY_CLUSTER" in names:
+        if p.volatility_model == "garch":
+            variance = np.full(length, p.base_sigma**2)
+            if "VOLATILITY_CLUSTER" in names:
+                unconditional = p.base_sigma**2
+                omega = unconditional * (1.0 - p.vol_garch_alpha - p.vol_garch_beta)
+                for i in range(1, length):
+                    previous_innovation = np.sqrt(max(variance[i - 1], 1e-16)) * stream.gaussian[i - 1]
+                    variance[i] = omega + p.vol_garch_alpha * previous_innovation**2 + p.vol_garch_beta * variance[i - 1]
+            sigma_without_leverage = np.sqrt(np.maximum(variance, 1e-16))
+        else:
+            log_sigma = np.full(length, np.log(p.base_sigma))
+            if "VOLATILITY_CLUSTER" in names:
+                for i in range(1, length):
+                    log_sigma[i] = (1.0 - p.volatility_phi) * np.log(p.base_sigma) + p.volatility_phi * log_sigma[i - 1] + p.volatility_noise * stream.volatility_noise[i]
+            sigma_without_leverage = np.exp(log_sigma)
+        leveraged_sigma = sigma_without_leverage.copy()
+        leverage_state = np.zeros(length)
+        if "LEVERAGE" in names:
             for i in range(1, length):
-                log_sigma[i] = (1.0 - p.volatility_phi) * np.log(p.base_sigma) + p.volatility_phi * log_sigma[i - 1] + p.volatility_noise * stream.volatility_noise[i]
-        sigma = np.exp(log_sigma)
-        components["VOLATILITY_CLUSTER"] = sigma * stream.gaussian if "VOLATILITY_CLUSTER" in names else p.base_sigma * stream.gaussian
-        states["CONDITIONAL_SIGMA"] = sigma
+                negative_innovation = max(0.0, -stream.gaussian[i - 1])
+                leverage_state[i] = p.leverage_strength * negative_innovation
+                leveraged_sigma[i] *= np.exp(leverage_state[i])
+        base_sigma_path = sigma_without_leverage if "VOLATILITY_CLUSTER" in names else np.full(length, p.base_sigma)
+        components["VOLATILITY_CLUSTER"] = base_sigma_path * stream.gaussian
+        components["LEVERAGE"] = (leveraged_sigma - base_sigma_path) * stream.gaussian if "LEVERAGE" in names else np.zeros(length)
+        states["CONDITIONAL_SIGMA"] = leveraged_sigma
+        states["LEVERAGE_STATE"] = leverage_state
 
         shock = np.zeros(length)
         if "SHOCK" in names:
             mask = stream.shock_uniform < p.shock_probability
-            shock[mask] = p.shock_scale * stream.shock_t[mask]
+            signs = np.where(stream.shock_sign_uniform[mask] < p.shock_negative_bias, -1.0, 1.0)
+            shock[mask] = p.shock_scale * np.abs(stream.shock_t[mask]) * signs
         components["SHOCK"] = shock
         states["SHOCK_EVENT"] = (shock != 0).astype(float)
 

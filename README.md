@@ -33,6 +33,8 @@ The benchmark keeps four objects separate:
 | 12 | Reproducible reports and figures | Planned |
 | 13 | Release package and paper artifacts | **Complete** |
 
+The first main empirical pass is documented in [`reports/MAIN_EXPERIMENT_REPORT_2026-12-26.md`](reports/MAIN_EXPERIMENT_REPORT_2026-12-26.md). The frozen protocol is [`docs/EXPERIMENT_PROTOCOL_V1.md`](docs/EXPERIMENT_PROTOCOL_V1.md). It covers the data contract, multi-view detector screen, dependence-aware composition nulls, stability, exploratory GARCH calibration, factor control, calibrated XAI units, and boundary-error decomposition.
+
 ## Quick start
 
 Requires Python 3.10 or later.

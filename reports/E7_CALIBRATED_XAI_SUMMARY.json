@@ -1,0 +1,47 @@
+[
+  {
+    "model": "bilinear",
+    "method": "exact_shapley",
+    "n": 12,
+    "mae_mean": 0.0,
+    "rmse_mean": 0.0,
+    "completeness_abs_mean": 1.3371826793987888e-17,
+    "evaluations_mean": 256.0
+  },
+  {
+    "model": "bilinear",
+    "method": "permutation",
+    "n": 12,
+    "mae_mean": 1.297129305811347e-06,
+    "rmse_mean": 2.5942586116141613e-06,
+    "completeness_abs_mean": 1.8865117801247777e-17,
+    "evaluations_mean": 1025.0
+  },
+  {
+    "model": "linear",
+    "method": "exact_shapley",
+    "n": 12,
+    "mae_mean": 4.4037242927751075e-18,
+    "rmse_mean": 6.584211406708134e-18,
+    "completeness_abs_mean": 1.0552901145525576e-17,
+    "evaluations_mean": 256.0
+  },
+  {
+    "model": "linear",
+    "method": "integrated_gradients",
+    "n": 12,
+    "mae_mean": 8.937257178810325e-16,
+    "rmse_mean": 1.597404263560695e-15,
+    "completeness_abs_mean": 2.868040006875905e-15,
+    "evaluations_mean": 512.0
+  },
+  {
+    "model": "linear",
+    "method": "permutation",
+    "n": 12,
+    "mae_mean": 5.896747799578887e-18,
+    "rmse_mean": 8.632555595575968e-18,
+    "completeness_abs_mean": 2.063598134964077e-17,
+    "evaluations_mean": 1025.0
+  }
+]

@@ -1,0 +1,92 @@
+{
+  "assets": [
+    "159901",
+    "159915",
+    "159928",
+    "159938",
+    "159949",
+    "510180",
+    "510500",
+    "510510",
+    "510880",
+    "512000",
+    "512010",
+    "512100",
+    "512400",
+    "512500",
+    "512660",
+    "512800",
+    "512880",
+    "512900",
+    "DIA",
+    "IJH",
+    "IJR",
+    "IWD",
+    "IWF",
+    "IWM",
+    "QQQ",
+    "RSP",
+    "VTI",
+    "XLB",
+    "XLE",
+    "XLF",
+    "XLI",
+    "XLK",
+    "XLP",
+    "XLU",
+    "XLV",
+    "XLY"
+  ],
+  "rejected_short_assets": [
+    "512170",
+    "512690",
+    "512760",
+    "515050",
+    "SMH",
+    "VDC",
+    "VHT",
+    "VOX"
+  ],
+  "rows": [
+    {
+      "sequence": "SHOCK -> SHOCK",
+      "development_occurrences": 124,
+      "development_assets": 17,
+      "post_occurrences": 0,
+      "post_assets": 0,
+      "transfer_ratio": 0.0
+    },
+    {
+      "sequence": "DRAWDOWN_DEPTH -> DRAWDOWN_DEPTH",
+      "development_occurrences": 107,
+      "development_assets": 30,
+      "post_occurrences": 110,
+      "post_assets": 29,
+      "transfer_ratio": 1.02803738317757
+    },
+    {
+      "sequence": "VOLATILITY_CLUSTER -> DRAWDOWN_DEPTH",
+      "development_occurrences": 65,
+      "development_assets": 31,
+      "post_occurrences": 7,
+      "post_assets": 5,
+      "transfer_ratio": 0.1076923076923077
+    },
+    {
+      "sequence": "SHOCK -> SHOCK -> SHOCK",
+      "development_occurrences": 126,
+      "development_assets": 16,
+      "post_occurrences": 0,
+      "post_assets": 0,
+      "transfer_ratio": 0.0
+    },
+    {
+      "sequence": "DRAWDOWN_DEPTH -> DRAWDOWN_DEPTH -> DRAWDOWN_DEPTH",
+      "development_occurrences": 35,
+      "development_assets": 18,
+      "post_occurrences": 39,
+      "post_assets": 16,
+      "transfer_ratio": 1.1142857142857143
+    }
+  ]
+}

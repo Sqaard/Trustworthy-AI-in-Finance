@@ -1,0 +1,409 @@
+{
+  "source_directory": "..\\FA_methods_selection\\lab\\bridge\\composition\\data",
+  "assets": [
+    {
+      "asset": "159901",
+      "source_file": "159901.csv",
+      "start_date": "2016-02-01",
+      "end_date": "2023-12-29",
+      "rows": 1924,
+      "finite_returns": 1923,
+      "missing_returns": 1
+    },
+    {
+      "asset": "159915",
+      "source_file": "159915.csv",
+      "start_date": "2016-02-01",
+      "end_date": "2023-12-29",
+      "rows": 1924,
+      "finite_returns": 1923,
+      "missing_returns": 1
+    },
+    {
+      "asset": "159928",
+      "source_file": "159928.csv",
+      "start_date": "2016-02-01",
+      "end_date": "2023-12-29",
+      "rows": 1925,
+      "finite_returns": 1924,
+      "missing_returns": 1
+    },
+    {
+      "asset": "159938",
+      "source_file": "159938.csv",
+      "start_date": "2017-10-09",
+      "end_date": "2026-11-30",
+      "rows": 2221,
+      "finite_returns": 2220,
+      "missing_returns": 1
+    },
+    {
+      "asset": "159949",
+      "source_file": "159949.csv",
+      "start_date": "2017-10-09",
+      "end_date": "2026-11-30",
+      "rows": 2221,
+      "finite_returns": 2220,
+      "missing_returns": 1
+    },
+    {
+      "asset": "510180",
+      "source_file": "510180.csv",
+      "start_date": "2016-02-01",
+      "end_date": "2023-12-29",
+      "rows": 1925,
+      "finite_returns": 1924,
+      "missing_returns": 1
+    },
+    {
+      "asset": "510500",
+      "source_file": "510500.csv",
+      "start_date": "2016-02-01",
+      "end_date": "2023-12-29",
+      "rows": 1925,
+      "finite_returns": 1924,
+      "missing_returns": 1
+    },
+    {
+      "asset": "510510",
+      "source_file": "510510.csv",
+      "start_date": "2017-10-09",
+      "end_date": "2026-11-30",
+      "rows": 2221,
+      "finite_returns": 2220,
+      "missing_returns": 1
+    },
+    {
+      "asset": "510880",
+      "source_file": "510880.csv",
+      "start_date": "2016-02-01",
+      "end_date": "2023-12-29",
+      "rows": 1925,
+      "finite_returns": 1924,
+      "missing_returns": 1
+    },
+    {
+      "asset": "512000",
+      "source_file": "512000.csv",
+      "start_date": "2017-10-09",
+      "end_date": "2026-11-30",
+      "rows": 2221,
+      "finite_returns": 2220,
+      "missing_returns": 1
+    },
+    {
+      "asset": "512010",
+      "source_file": "512010.csv",
+      "start_date": "2016-02-01",
+      "end_date": "2023-12-29",
+      "rows": 1923,
+      "finite_returns": 1922,
+      "missing_returns": 1
+    },
+    {
+      "asset": "512100",
+      "source_file": "512100.csv",
+      "start_date": "2017-10-09",
+      "end_date": "2026-11-30",
+      "rows": 2220,
+      "finite_returns": 2219,
+      "missing_returns": 1
+    },
+    {
+      "asset": "512170",
+      "source_file": "512170.csv",
+      "start_date": "2022-11-01",
+      "end_date": "2026-11-30",
+      "rows": 990,
+      "finite_returns": 989,
+      "missing_returns": 1
+    },
+    {
+      "asset": "512400",
+      "source_file": "512400.csv",
+      "start_date": "2017-10-09",
+      "end_date": "2026-11-30",
+      "rows": 2221,
+      "finite_returns": 2220,
+      "missing_returns": 1
+    },
+    {
+      "asset": "512500",
+      "source_file": "512500.csv",
+      "start_date": "2017-10-09",
+      "end_date": "2026-11-30",
+      "rows": 2221,
+      "finite_returns": 2220,
+      "missing_returns": 1
+    },
+    {
+      "asset": "512660",
+      "source_file": "512660.csv",
+      "start_date": "2017-10-09",
+      "end_date": "2026-11-30",
+      "rows": 2221,
+      "finite_returns": 2220,
+      "missing_returns": 1
+    },
+    {
+      "asset": "512690",
+      "source_file": "512690.csv",
+      "start_date": "2022-11-01",
+      "end_date": "2026-11-30",
+      "rows": 990,
+      "finite_returns": 989,
+      "missing_returns": 1
+    },
+    {
+      "asset": "512760",
+      "source_file": "512760.csv",
+      "start_date": "2022-11-01",
+      "end_date": "2026-11-30",
+      "rows": 990,
+      "finite_returns": 989,
+      "missing_returns": 1
+    },
+    {
+      "asset": "512800",
+      "source_file": "512800.csv",
+      "start_date": "2017-10-09",
+      "end_date": "2026-11-30",
+      "rows": 2221,
+      "finite_returns": 2220,
+      "missing_returns": 1
+    },
+    {
+      "asset": "512880",
+      "source_file": "512880.csv",
+      "start_date": "2016-08-08",
+      "end_date": "2023-12-29",
+      "rows": 1799,
+      "finite_returns": 1798,
+      "missing_returns": 1
+    },
+    {
+      "asset": "512900",
+      "source_file": "512900.csv",
+      "start_date": "2017-10-09",
+      "end_date": "2026-11-30",
+      "rows": 2221,
+      "finite_returns": 2220,
+      "missing_returns": 1
+    },
+    {
+      "asset": "515050",
+      "source_file": "515050.csv",
+      "start_date": "2022-11-01",
+      "end_date": "2026-11-30",
+      "rows": 990,
+      "finite_returns": 989,
+      "missing_returns": 1
+    },
+    {
+      "asset": "DIA",
+      "source_file": "DIA.csv",
+      "start_date": "2017-10-02",
+      "end_date": "2026-11-30",
+      "rows": 2303,
+      "finite_returns": 2302,
+      "missing_returns": 1
+    },
+    {
+      "asset": "IJH",
+      "source_file": "IJH.csv",
+      "start_date": "2016-02-01",
+      "end_date": "2023-12-29",
+      "rows": 1993,
+      "finite_returns": 1992,
+      "missing_returns": 1
+    },
+    {
+      "asset": "IJR",
+      "source_file": "IJR.csv",
+      "start_date": "2017-10-02",
+      "end_date": "2026-11-30",
+      "rows": 2303,
+      "finite_returns": 2302,
+      "missing_returns": 1
+    },
+    {
+      "asset": "IWD",
+      "source_file": "IWD.csv",
+      "start_date": "2017-10-02",
+      "end_date": "2026-11-30",
+      "rows": 2303,
+      "finite_returns": 2302,
+      "missing_returns": 1
+    },
+    {
+      "asset": "IWF",
+      "source_file": "IWF.csv",
+      "start_date": "2017-10-02",
+      "end_date": "2026-11-30",
+      "rows": 2303,
+      "finite_returns": 2302,
+      "missing_returns": 1
+    },
+    {
+      "asset": "IWM",
+      "source_file": "IWM.csv",
+      "start_date": "2016-02-01",
+      "end_date": "2023-12-29",
+      "rows": 1993,
+      "finite_returns": 1992,
+      "missing_returns": 1
+    },
+    {
+      "asset": "QQQ",
+      "source_file": "QQQ.csv",
+      "start_date": "2016-02-01",
+      "end_date": "2023-12-29",
+      "rows": 1993,
+      "finite_returns": 1992,
+      "missing_returns": 1
+    },
+    {
+      "asset": "RSP",
+      "source_file": "RSP.csv",
+      "start_date": "2017-10-02",
+      "end_date": "2026-11-30",
+      "rows": 2303,
+      "finite_returns": 2302,
+      "missing_returns": 1
+    },
+    {
+      "asset": "SMH",
+      "source_file": "SMH.csv",
+      "start_date": "2022-11-01",
+      "end_date": "2026-11-30",
+      "rows": 1023,
+      "finite_returns": 1022,
+      "missing_returns": 1
+    },
+    {
+      "asset": "VDC",
+      "source_file": "VDC.csv",
+      "start_date": "2022-11-01",
+      "end_date": "2026-11-30",
+      "rows": 1023,
+      "finite_returns": 1022,
+      "missing_returns": 1
+    },
+    {
+      "asset": "VHT",
+      "source_file": "VHT.csv",
+      "start_date": "2022-11-01",
+      "end_date": "2026-11-30",
+      "rows": 1023,
+      "finite_returns": 1022,
+      "missing_returns": 1
+    },
+    {
+      "asset": "VOX",
+      "source_file": "VOX.csv",
+      "start_date": "2022-11-01",
+      "end_date": "2026-11-30",
+      "rows": 1023,
+      "finite_returns": 1022,
+      "missing_returns": 1
+    },
+    {
+      "asset": "VTI",
+      "source_file": "VTI.csv",
+      "start_date": "2017-10-02",
+      "end_date": "2026-11-30",
+      "rows": 2303,
+      "finite_returns": 2302,
+      "missing_returns": 1
+    },
+    {
+      "asset": "XLB",
+      "source_file": "XLB.csv",
+      "start_date": "2017-10-02",
+      "end_date": "2026-11-30",
+      "rows": 2303,
+      "finite_returns": 2302,
+      "missing_returns": 1
+    },
+    {
+      "asset": "XLE",
+      "source_file": "XLE.csv",
+      "start_date": "2016-02-01",
+      "end_date": "2023-12-29",
+      "rows": 1993,
+      "finite_returns": 1992,
+      "missing_returns": 1
+    },
+    {
+      "asset": "XLF",
+      "source_file": "XLF.csv",
+      "start_date": "2016-02-01",
+      "end_date": "2023-12-29",
+      "rows": 1993,
+      "finite_returns": 1992,
+      "missing_returns": 1
+    },
+    {
+      "asset": "XLI",
+      "source_file": "XLI.csv",
+      "start_date": "2017-10-02",
+      "end_date": "2026-11-30",
+      "rows": 2303,
+      "finite_returns": 2302,
+      "missing_returns": 1
+    },
+    {
+      "asset": "XLK",
+      "source_file": "XLK.csv",
+      "start_date": "2016-02-01",
+      "end_date": "2023-12-29",
+      "rows": 1993,
+      "finite_returns": 1992,
+      "missing_returns": 1
+    },
+    {
+      "asset": "XLP",
+      "source_file": "XLP.csv",
+      "start_date": "2017-10-02",
+      "end_date": "2026-11-30",
+      "rows": 2303,
+      "finite_returns": 2302,
+      "missing_returns": 1
+    },
+    {
+      "asset": "XLU",
+      "source_file": "XLU.csv",
+      "start_date": "2017-10-02",
+      "end_date": "2026-11-30",
+      "rows": 2303,
+      "finite_returns": 2302,
+      "missing_returns": 1
+    },
+    {
+      "asset": "XLV",
+      "source_file": "XLV.csv",
+      "start_date": "2016-02-01",
+      "end_date": "2023-12-29",
+      "rows": 1993,
+      "finite_returns": 1992,
+      "missing_returns": 1
+    },
+    {
+      "asset": "XLY",
+      "source_file": "XLY.csv",
+      "start_date": "2016-02-01",
+      "end_date": "2023-12-29",
+      "rows": 1993,
+      "finite_returns": 1992,
+      "missing_returns": 1
+    }
+  ],
+  "union_start": "2016-02-02",
+  "union_end": "2026-11-30",
+  "union_dates": 2811,
+  "strict_intersection_start": "2022-11-02",
+  "strict_intersection_end": "2023-12-29",
+  "strict_intersection_dates": 274,
+  "assets_with_2016_to_2020_history": 36,
+  "assets_with_2022_to_2023_history": 20
+}

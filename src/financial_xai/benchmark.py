@@ -48,9 +48,9 @@ def _row(scenario: tuple[str, ...], seed: int, model_name: str, method: str, res
     return BenchmarkRow("+".join(scenario), scenario, seed, model_name, method, metrics["mae"], metrics["rmse"], metrics["relative_l2"], metrics["rank_correlation"], metrics["completeness_abs"], int(metrics["evaluations"]))
 
 
-def run_benchmark(*, scenarios: Iterable[tuple[str, ...]] | None = None, seeds: Iterable[int] = (7, 11, 19), length: int = 8, n_permutations: int = 128) -> list[BenchmarkRow]:
+def run_benchmark(*, scenarios: Iterable[tuple[str, ...]] | None = None, seeds: Iterable[int] = (7, 11, 19), length: int = 8, n_permutations: int = 128, bank: PatternBank | None = None) -> list[BenchmarkRow]:
     scenarios = tuple(scenarios or default_scenarios())
-    bank = PatternBank()
+    bank = bank or PatternBank()
     rows: list[BenchmarkRow] = []
     weights = np.linspace(-0.5, 0.7, length)
     linear = LinearWindowModel(weights)
