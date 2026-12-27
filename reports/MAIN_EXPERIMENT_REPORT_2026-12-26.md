@@ -52,6 +52,10 @@ HARCH and finite power-law controls do not simultaneously match absolute and squ
 
 The factor-parent bank generates a shared factor path, asset-specific residual worlds, beta exposures, hidden-state logs, and parentage metadata. It is ready for future factor/residual XAI units, but its market calibration has not yet passed the residual fidelity gate.
 
+### E13 consolidated evaluation
+
+The evaluator now aggregates accuracy, interaction handling, computational cost, and boundary sensitivity. It reports 42 units per model/method group, with exact oracle controls and explicit claim limits.
+
 ## Decisions
 
 - No composition enters the accepted financial grammar.
