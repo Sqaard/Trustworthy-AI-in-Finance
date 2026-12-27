@@ -4,7 +4,7 @@
 
 The typed grammar implements `ADD`, `SCALE`, `GATE`, `LAG`, `THEN`, `TRIGGER`, `SWITCH`, `FACTOR` and `OBSERVE`. Composition gates now check mathematical validity, economic interpretation, statistical realism and counterfactual identifiability.
 
-The development screen mined ordered pairs and triples over 752 events. Under block-preserving and circular-shift nulls, zero sequences survived FDR. The iid sensitivity null produced 14 apparent discoveries.
+The corrected development screen mined ordered pairs and triples over 695 events. With 9,999 null replicates, 10 block-preserving and 9 circular-shift sequences survive FDR, while the corrected iid sensitivity screen yields 15. These are exploratory candidates and require held-out stability, order-vs-unordered controls, duration correction and economic interpretation.
 
 ![Composition null comparison](figures/stage4_composition_nulls.svg)
 
@@ -23,4 +23,4 @@ The development screen mined ordered pairs and triples over 752 events. Under bl
 
 ## Negative results
 
-The iid null produces false discoveries. Dependence-aware nulls eliminate them. This is a central result, not a failed software run.
+The original low-resolution result of zero discoveries was superseded after correcting the Shock detector and increasing null resolution. The corrected candidates remain provisional, not accepted grammar rules.

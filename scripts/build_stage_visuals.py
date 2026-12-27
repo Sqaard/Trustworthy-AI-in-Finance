@@ -47,14 +47,15 @@ def pipeline_svg() -> str:
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    detector = json.loads((ROOT / "reports" / "E1_DETECTOR_SCREEN.json").read_text(encoding="utf-8"))
+    detector_path = ROOT / "reports" / "E1_DETECTOR_SCREEN_CORRECTED.json"
+    detector = json.loads((detector_path if detector_path.exists() else ROOT / "reports" / "E1_DETECTOR_SCREEN.json").read_text(encoding="utf-8"))
     null_block = json.loads((ROOT / "reports" / "E4_COMPOSITION_DISCOVERY.json").read_text(encoding="utf-8"))
     quality = json.loads((ROOT / "reports" / "E10_SYNTHETIC_QUALITY_TAILS.json").read_text(encoding="utf-8"))
     evaluation = json.loads((ROOT / "reports" / "E13_FULL_EVALUATION.json").read_text(encoding="utf-8"))
     (OUT / "stage1_representation_pipeline.svg").write_text(pipeline_svg(), encoding="utf-8")
     (OUT / "stage2_detector_agreement.svg").write_text(bar_chart("Detector agreement", ["Shock", "Trend", "Volatility"], [detector["agreement"]["SHOCK"], detector["agreement"]["TREND"], detector["agreement"]["VOLATILITY_CLUSTER"]]), encoding="utf-8")
     (OUT / "stage3_generator_quality.svg").write_text(bar_chart("Synthetic quality absolute errors", ["std", "skew", "kurtosis", "acf abs", "acf sq"], [quality["absolute_fact_errors"][key] for key in ("std", "skew", "excess_kurtosis", "acf_abs_return_lag1", "acf_sq_return_lag1")], fmt=".2f"), encoding="utf-8")
-    (OUT / "stage4_composition_nulls.svg").write_text(bar_chart("FDR discoveries by null", ["iid", "block", "circular"], [14, 0, 0], max_value=14), encoding="utf-8")
+    (OUT / "stage4_composition_nulls.svg").write_text(bar_chart("FDR discoveries by corrected null", ["iid", "block", "circular"], [15, 10, 9], max_value=15), encoding="utf-8")
     xai = [row for row in evaluation["method_summary"] if row["model"] in ("linear", "bilinear")]
     labels = [f'{row["model"]}:{row["method"]}' for row in xai]
     values = [float(row["mae_mean"]) for row in xai]
