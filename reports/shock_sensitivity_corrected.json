@@ -1,0 +1,44 @@
+[
+  {
+    "amplitude": 0.0,
+    "sigma_units": 0.0,
+    "detection_probability": 0.0,
+    "mean_false_positive_points": 0.0,
+    "replicates": 1000.0
+  },
+  {
+    "amplitude": 0.009,
+    "sigma_units": 2.9999999999999996,
+    "detection_probability": 0.001,
+    "mean_false_positive_points": 0.0,
+    "replicates": 1000.0
+  },
+  {
+    "amplitude": 0.015,
+    "sigma_units": 5.0,
+    "detection_probability": 0.024,
+    "mean_false_positive_points": 0.0,
+    "replicates": 1000.0
+  },
+  {
+    "amplitude": 0.021,
+    "sigma_units": 7.0,
+    "detection_probability": 0.244,
+    "mean_false_positive_points": 0.0,
+    "replicates": 1000.0
+  },
+  {
+    "amplitude": 0.027,
+    "sigma_units": 9.0,
+    "detection_probability": 0.71,
+    "mean_false_positive_points": 0.0,
+    "replicates": 1000.0
+  },
+  {
+    "amplitude": 0.036,
+    "sigma_units": 11.999999999999998,
+    "detection_probability": 0.992,
+    "mean_false_positive_points": 0.0,
+    "replicates": 1000.0
+  }
+]

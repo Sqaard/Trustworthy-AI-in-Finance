@@ -27,6 +27,7 @@ class DiscoveryScreen:
     assets: tuple[str, ...]
     thresholds: dict[str, float]
     agreement: dict[str, float]
+    agreement_coverage: dict[str, float]
     counts_by_split: dict[str, dict[str, int]]
     events_by_split: dict[str, dict[str, int]]
     rejected_short_assets: tuple[str, ...]
@@ -76,6 +77,11 @@ def _score_views(returns: np.ndarray) -> dict[str, np.ndarray]:
     mad = rolling_mad(returns, long)
     robust_shock = np.abs(returns - np.nan_to_num(med, nan=0.0)) / np.maximum(1.4826 * np.nan_to_num(mad, nan=np.nan), 1e-12)
     median_jump = np.abs(returns) / np.maximum(rolling_median(np.abs(returns), long), 1e-12)
+    local_jump = np.full(n, np.nan)
+    if n >= 3:
+        neighbour = (np.roll(returns, 1) + np.roll(returns, -1)) / 2.0
+        local_jump[1:-1] = np.abs(returns[1:-1] - neighbour[1:-1])
+        local_jump = local_jump / np.maximum(1.4826 * np.nan_to_num(mad, nan=np.nan), 1e-12)
     local_vol = rolling_std(returns, short)
     baseline_vol = rolling_median(np.nan_to_num(local_vol, nan=0.0), long)
     vol_level = local_vol / np.maximum(baseline_vol, 1e-12)
@@ -97,6 +103,7 @@ def _score_views(returns: np.ndarray) -> dict[str, np.ndarray]:
     return {
         "SHOCK_ROBUST": robust_shock,
         "SHOCK_MEDIAN": median_jump,
+        "SHOCK_LOCAL": local_jump,
         "VOL_LEVEL": vol_level,
         "VOL_ABS_ACF": vol_abs_acf,
         "TREND_SHORT": trend_short,
@@ -122,6 +129,7 @@ def fit_thresholds(series: dict[str, AssetSeries], *, train_end: str) -> dict[st
     return {
         "SHOCK_ROBUST": _quantile(scores["SHOCK_ROBUST"], 0.995),
         "SHOCK_MEDIAN": _quantile(scores["SHOCK_MEDIAN"], 0.995),
+        "SHOCK_LOCAL": _quantile(scores["SHOCK_LOCAL"], 0.995),
         "VOL_LEVEL": _quantile(scores["VOL_LEVEL"], 0.80),
         "VOL_ABS_ACF": _quantile(scores["VOL_ABS_ACF"], 0.80),
         "TREND_SHORT": _quantile(scores["TREND_SHORT"], 0.80),
@@ -147,7 +155,7 @@ def _active_intervals(mask: np.ndarray, min_duration: int) -> int:
 def masks_for_asset(item: AssetSeries, thresholds: dict[str, float]) -> dict[str, np.ndarray]:
     values = _score_views(item.returns)
     masks = {
-        "SHOCK": (values["SHOCK_ROBUST"] >= thresholds["SHOCK_ROBUST"]) | (values["SHOCK_MEDIAN"] >= thresholds["SHOCK_MEDIAN"]),
+        "SHOCK": (values["SHOCK_ROBUST"] >= thresholds["SHOCK_ROBUST"]) & (values["SHOCK_LOCAL"] >= thresholds["SHOCK_LOCAL"]),
         "VOLATILITY_CLUSTER": (values["VOL_LEVEL"] >= thresholds["VOL_LEVEL"]) & (values["VOL_ABS_ACF"] >= thresholds["VOL_ABS_ACF"]),
         "TREND_UP": (values["TREND_SHORT"] >= thresholds["TREND_SHORT"]) & (values["TREND_LONG"] >= thresholds["TREND_LONG"]),
         "TREND_DOWN": (values["TREND_SHORT"] <= -thresholds["TREND_SHORT"]) & (values["TREND_LONG"] <= -thresholds["TREND_LONG"]),
@@ -158,7 +166,7 @@ def masks_for_asset(item: AssetSeries, thresholds: dict[str, float]) -> dict[str
 
 def _jaccard(left: np.ndarray, right: np.ndarray) -> float:
     union = np.sum(left | right)
-    return float(np.sum(left & right) / union) if union else 1.0
+    return float(np.sum(left & right) / union) if union else float("nan")
 
 
 def run_screen(series: dict[str, AssetSeries], *, train_end: str, validation_end: str, min_length: int = 500) -> DiscoveryScreen:
@@ -169,6 +177,7 @@ def run_screen(series: dict[str, AssetSeries], *, train_end: str, validation_end
     split_counts: dict[str, dict[str, int]] = {"development": {}, "post_development": {}}
     split_events: dict[str, dict[str, int]] = {"development": {}, "post_development": {}}
     agreements: dict[str, list[float]] = {"SHOCK": [], "TREND": [], "VOLATILITY_CLUSTER": []}
+    agreement_coverage: dict[str, list[float]] = {"SHOCK": [], "TREND": [], "VOLATILITY_CLUSTER": []}
     for item in selected.values():
         masks = masks_for_asset(item, thresholds)
         train_mask = np.array([date <= train_end for date in item.dates], dtype=bool)
@@ -180,16 +189,22 @@ def run_screen(series: dict[str, AssetSeries], *, train_end: str, validation_end
                 # Count events inside the split only after applying the mask.
                 split_events[split_name][name] = split_events[split_name].get(name, 0) + _active_intervals(mask & period, min_duration)
         raw = _score_views(item.returns)
-        agreements["SHOCK"].append(_jaccard(raw["SHOCK_ROBUST"] >= thresholds["SHOCK_ROBUST"], raw["SHOCK_MEDIAN"] >= thresholds["SHOCK_MEDIAN"]))
-        agreements["TREND"].append(_jaccard(raw["TREND_SHORT"] >= thresholds["TREND_SHORT"], raw["TREND_LONG"] >= thresholds["TREND_LONG"]))
-        agreements["VOLATILITY_CLUSTER"].append(_jaccard(raw["VOL_LEVEL"] >= thresholds["VOL_LEVEL"], raw["VOL_ABS_ACF"] >= thresholds["VOL_ABS_ACF"]))
+        for name, left, right in (
+            ("SHOCK", raw["SHOCK_ROBUST"] >= thresholds["SHOCK_ROBUST"], raw["SHOCK_LOCAL"] >= thresholds["SHOCK_LOCAL"]),
+            ("TREND", raw["TREND_SHORT"] >= thresholds["TREND_SHORT"], raw["TREND_LONG"] >= thresholds["TREND_LONG"]),
+            ("VOLATILITY_CLUSTER", raw["VOL_LEVEL"] >= thresholds["VOL_LEVEL"], raw["VOL_ABS_ACF"] >= thresholds["VOL_ABS_ACF"]),
+        ):
+            union = float(np.sum(left | right))
+            agreement_coverage[name].append(float(union > 0))
+            agreements[name].append(_jaccard(left, right))
     return DiscoveryScreen(
         min(min(item.dates) for item in selected.values()),
         max(max(item.dates) for item in selected.values()),
         train_end,
         tuple(sorted(selected)),
         thresholds,
-        {name: float(np.mean(values)) for name, values in agreements.items()},
+        {name: float(np.nanmean(values)) for name, values in agreements.items()},
+        {name: float(np.mean(values)) for name, values in agreement_coverage.items()},
         split_counts,
         split_events,
         rejected,

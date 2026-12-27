@@ -1,0 +1,62 @@
+{
+  "world": {
+    "seed": 7,
+    "shock_indices": [
+      80,
+      160,
+      220
+    ],
+    "drawdown_start": 120,
+    "drawdown_end": 150,
+    "shock_amplitude": 0.15,
+    "background_sigma": 0.003
+  },
+  "positive": {
+    "SHOCK": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 253,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "DRAWDOWN_DEPTH": {
+      "tp": 28,
+      "fp": 44,
+      "fn": 3,
+      "tn": 181,
+      "precision": 0.3888888888888889,
+      "recall": 0.9032258064516129,
+      "f1": 0.5436893203883495
+    }
+  },
+  "permutation_negative": {
+    "SHOCK": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 256,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "DRAWDOWN_DEPTH": {
+      "tp": 0,
+      "fp": 194,
+      "fn": 0,
+      "tn": 62,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "negative_control_details": {
+    "removed_oracle_indices": [
+      80,
+      160,
+      220
+    ],
+    "detected_shock_indices_after_cleaning": []
+  }
+}

@@ -35,6 +35,8 @@ The benchmark keeps four objects separate:
 
 The first main empirical pass is documented in [`reports/MAIN_EXPERIMENT_REPORT_2026-12-26.md`](reports/MAIN_EXPERIMENT_REPORT_2026-12-26.md). The frozen protocol is [`docs/EXPERIMENT_PROTOCOL_V1.md`](docs/EXPERIMENT_PROTOCOL_V1.md). It covers the data contract, multi-view detector screen, dependence-aware composition nulls, stability, exploratory GARCH calibration, factor control, calibrated XAI units, and boundary-error decomposition.
 
+The corrected audit and reruns are documented in [`reports/AUDIT_CORRECTIONS_2026-12-27.md`](reports/AUDIT_CORRECTIONS_2026-12-27.md). Corrected reports supersede the original preliminary Shock agreement, negative-control, and low-resolution composition-null results.
+
 ## Quick start
 
 Requires Python 3.10 or later.
