@@ -40,6 +40,18 @@ The leave-one-out cross-asset median factor has median beta 0.959 and reduces re
 
 A three-session boundary shift reduces interval IoU to 0.824 and creates non-zero representation error under an exact attribution oracle. Boundary uncertainty must therefore be measured separately from attribution approximation.
 
+### E10 synthetic quality
+
+The 32-path quality run shows low cross-path correlation and improved marginal tail fidelity after selecting jump degrees of freedom 8. Excess-kurtosis error falls to 1.752 and absolute-return autocorrelation error is 0.016. Squared-return autocorrelation error remains 0.079.
+
+### E11 volatility controls
+
+HARCH and finite power-law controls do not simultaneously match absolute and squared-return dependence. GARCH plus leverage remains the best current hypothesis, with conditional fidelity still exploratory.
+
+### E12 multivariate Pattern Bank
+
+The factor-parent bank generates a shared factor path, asset-specific residual worlds, beta exposures, hidden-state logs, and parentage metadata. It is ready for future factor/residual XAI units, but its market calibration has not yet passed the residual fidelity gate.
+
 ## Decisions
 
 - No composition enters the accepted financial grammar.

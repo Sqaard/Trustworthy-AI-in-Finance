@@ -24,6 +24,9 @@ The current bank implements
 - `SHOCK` as sparse heavy-tailed jumps,
 - `SEASONALITY` as a periodic return component,
 - `REGIME_SWITCH` as a persistent two-state contribution.
+- `LEVERAGE` as a conditional-volatility response to negative innovations.
+
+The volatility state supports competing hypotheses `log_ar`, `garch`, `harch`, and `long_memory`. The GARCH-like state and jump degrees-of-freedom calibration currently give the strongest diagnostics, while HARCH and finite power-law controls remain rejected alternatives for the tested panel.
 
 The values are dimensionless defaults for controlled tests. They are not calibrated market parameters and should not be described as realistic until Part 7 fits them on a declared development split.
 
