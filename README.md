@@ -1,71 +1,54 @@
 # Trustworthy AI in Finance
 
-An auditable research repository for **Financial XAI-Units**. The project builds a controlled bank of financially interpretable time-series primitives, composes them with a typed grammar, and evaluates whether feature-attribution methods recover the known structure of a fixed financial model.
+**Multi-Level Financial XAI-Units** tests how accurately attribution methods explain financial models. The central question is how the answer changes when we explain a risk feature, a time scale or a source of a composite return path.
 
-The repository is developed in 13 frozen parts. Each part has a separate commit and a reproducibility record. The first part establishes the research protocol, mathematical representation layer, and audit of the pre-existing experiments.
+[Latest experiment](reports/profile_attribution/) · [Research protocol](docs/EXPERIMENT_PROTOCOL_V1.md) · [Corrected results](reports/AUDIT_CORRECTIONS_2026-12-27.md) · [Citation](CITATION.cff)
 
-## Research question
+## Which method best explains each financial profile?
 
-Can empirically validated and economically interpretable financial primitives, together with their admissible compositions, provide reliable unit tests for explanations of financial time-series models?
+We tested seven methods on 166 synthetic mixtures of three ETF-derived sources. Integrated Gradients had the lowest observed relative error for five profiles. For the high-dispersion profile P2, Shapley Value Sampling had the lowest error for both model types.
 
-The benchmark keeps four objects separate:
+| Lowest observed error (%) | P0 | P1 | P2 | P3 | P4 | P5 |
+|---|---:|---:|---:|---:|---:|---:|
+| Fixed risk rule | 14.43 | 7.20 | 30.14 | 9.47 | 14.21 | 12.08 |
+| Trained networks | 14.42 | 7.21 | 30.13 | 9.59 | 14.43 | 12.16 |
 
-1. **Representation** of an observed return path.
-2. **Primitive** as a parameterised, testable generator mechanism.
-3. **Composition** of mechanisms under explicit operators.
-4. **Explanation** of a fixed model under a stated intervention game.
+These are descriptive minima for a particular intervention and model family. [See all 84 estimates and conditional 95% intervals](reports/profile_attribution/scores.csv).
 
-## Current status
+## Run the examples
 
-| Part | Scope | Status |
-|---|---|---|
-| 1 | Protocol, literature map, audit, representation API | **Complete** |
-| 2 | Primitive registry and detector contracts | Planned |
-| 3 | Controlled Financial Pattern Bank | Planned |
-| 4 | Typed composition grammar | Planned |
-| 5 | Exact model oracles and XAI-Units | Planned |
-| 6 | Attribution adapters | Planned |
-| 7 | 44-ETF calibration and event uncertainty | Planned |
-| 8 | Synthetic validation and negative controls | Planned |
-| 9 | Full benchmark experiments | Planned |
-| 10 | Error decomposition and sensitivity | Planned |
-| 11 | Statistical analysis and robustness | Planned |
-| 12 | Reproducible reports and figures | Planned |
-| 13 | Release package and paper artifacts | **Complete** |
+Python 3.10 or newer and NumPy are sufficient for both commands below. Run them from the repository root.
 
-The first main empirical pass is documented in [`reports/MAIN_EXPERIMENT_REPORT_2026-12-26.md`](reports/MAIN_EXPERIMENT_REPORT_2026-12-26.md). The frozen protocol is [`docs/EXPERIMENT_PROTOCOL_V1.md`](docs/EXPERIMENT_PROTOCOL_V1.md). It covers the data contract, multi-view detector screen, dependence-aware composition nulls, stability, exploratory GARCH calibration, factor control, calibrated XAI units, and boundary-error decomposition.
+~~~bash
+python -m pip install numpy
+python scripts/profile_errors.py
+python scripts/check_vd_alignment.py
+~~~
 
-The corrected audit and reruns are documented in [`reports/AUDIT_CORRECTIONS_2026-12-27.md`](reports/AUDIT_CORRECTIONS_2026-12-27.md). Corrected reports supersede the original preliminary Shock agreement, negative-control, and low-resolution composition-null results.
+The first script prints both tables from published scores. The second independently computes an attribution example in which shifting event boundaries reverses the ranking of two methods. Neither command downloads market data.
 
-## Quick start
+For development, install the package and run the tests.
 
-Requires Python 3.10 or later.
-
-```powershell
-python -m pip install -e .
+~~~bash
+python -m pip install -e ".[dev]"
 python -m pytest -q
-python -m financial_xai.represent --seed 7 --length 256 --levels 5
-```
+~~~
 
-The first command installs only the lightweight foundation. Heavy experiments remain separate and can be submitted to `tsinghua-quant` when that host is available.
+## Navigate the research
 
-## Repository layout
+| Question | Code | Evidence |
+|---|---|---|
+| How do we represent returns? | [Representation](src/financial_xai/representation.py) | [Mathematical representations](reports/STAGE_1_MATHEMATICAL_REPRESENTATION.md) |
+| Which events can we detect? | [Detectors](src/financial_xai/detectors.py) | [Discovery](reports/STAGE_2_PRIMITIVE_DISCOVERY.md) |
+| How are controlled paths generated? | [Pattern bank](src/financial_xai/pattern_bank.py) | [Generator checks](reports/STAGE_3_PATTERN_BANK.md) |
+| How can events interact? | [Grammar](src/financial_xai/grammar.py) | [Composition tests](reports/STAGE_4_COMPOSITION_GRAMMAR.md) |
+| How do we define a correct explanation? | [Oracles](src/financial_xai/oracles.py) | [XAI units](reports/STAGE_5_FINANCIAL_XAI_UNITS.md) |
+| How robust are the findings? | [Evaluation](src/financial_xai/evaluation.py) | [Experimental evaluation](reports/STAGE_6_EXPERIMENTAL_EVALUATION.md) |
 
-```text
-docs/                 research protocol, literature map, audit and roadmap
-src/financial_xai/    representation layer introduced in Part 1
-tests/                deterministic contract tests
-legacy/               provenance pointers to earlier local projects
-```
+## Interpreting the evidence
 
-## Scope and claims
+A generator records which sources appear in a path. To measure how a model uses them, we intervene on each source and recompute the model output. The resulting reference depends on the chosen baseline and player definition. Empirical profiles are candidate patterns. Their economic causes remain open.
 
-The current repository does not claim that every detected pattern is an economic mechanism. An event enters the validated alphabet only after detector agreement, known-world specificity checks, temporal stability, an appropriate surrogate null, and an explicit economic interpretation. The 44-ETF results available in the working directory remain exploratory and are documented as such.
+Read the [audit corrections](reports/AUDIT_CORRECTIONS_2026-12-27.md) before using the [initial empirical report](reports/MAIN_EXPERIMENT_REPORT_2026-12-26.md). The corrections supersede preliminary shock agreement, negative controls and low-resolution composition tests. The [literature map](docs/LITERATURE_MAP.md) provides context.
 
-## Data and provenance
-
-No private price data are committed. Existing local experiments are referenced by their original paths in `legacy/EXISTING_WORK_AUDIT.md`. Future public data snapshots will be stored with source URLs, access dates, hashes, adjustment policy, and a license record.
-
-## License
-
-The repository code is released under the MIT License. Third-party papers and datasets remain under their original terms.
+Code is available under the [MIT license](LICENSE). Third-party data and publications retain their original terms. Raw market data and trained weights are excluded.
